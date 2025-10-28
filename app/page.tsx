@@ -1,65 +1,69 @@
-import Image from "next/image";
+import Navbar from "../components/Navbar";
+import ProjectCard from "../components/ProjectCard";
+import Footer from "../components/Footer";
 
-export default function Home() {
+const projects = [
+  {
+    title: "Tailwind Profile Card",
+    description: "Mini React project: Profile Card built with Tailwind CSS.",
+    tech: "React.js, Tailwind CSS",
+    link: "https://github.com/Krishna-9253/tailwind-profile-card",
+    image: "/images/card.png"
+  },
+  {
+    title: "Krishnapriya Portfolio",
+    description: "Mini React project: Personal portfolio.",
+    tech: "React.js, Chakra UI",
+    link: "https://github.com/Krishna-9253/krishnapriya-portfolio",
+    image: "/images/portfolio.png"
+  },
+  {
+    title: "SocialPulse",
+    description: "SocialPulse is a React & Node.js analytics dashboard that visualizes social media engagement metrics like likes, comments, and shares. It uses MongoDB for data storage and Chakra UI for a responsive, modern interface. Designed to help users track and analyze their social media activity in a secure and interactive way.",
+    tech: "Frontend: React, Chakra UI, Chart.js, Axios, React Router. Backend: Node.js, Express.js, MongoDB, Mongoose, JWT",
+    link: "https://github.com/Krishna-9253/SocialPulse",
+    image: "/images/socialpulse.png"
+  },
+  {
+    title: "MediacraftHub",
+    description: "Developed a full-stack web app for managing video editing and voice-over services using React, Node.js, and MongoDB. Built responsive UIs and integrated APIs to improve workflow and user experience.",
+    tech: "React, Node.js, MongoDB",
+    link: "https://github.com/Krishna-9253/MediacraftHub",
+    image: "/images/mediacraft.png"
+  }
+];
+
+const Home: React.FC = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="bg-gray-50 min-h-screen">
+      <Navbar />
+
+      <section className="text-center py-20 bg-gradient-to-r from-purple-500 to-pink-500 text-white">
+        <h1 className="text-5xl font-bold mb-4">Hi, I'm Krishnapriya</h1>
+        <p className="text-lg max-w-xl mx-auto">
+          I'm a developer passionate about building web applications and solving real-world problems.
+        </p>
+      </section>
+
+      <section id="projects" className="container mx-auto px-5 py-10">
+        <h2 className="text-4xl font-bold mb-10 text-center">My Projects</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project, idx) => (
+            <ProjectCard key={idx} {...project} />
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      <section id="contact" className="text-center py-10">
+        <h2 className="text-3xl font-bold mb-4">Contact Me</h2>
+        <p>Email: <a href="mailto:krishnaiduvungal@gmail.com" className="text-blue-500">krishnaiduvungal@gmail.com</a></p>
+        <p className="mt-2">LinkedIn: <a href="https://www.linkedin.com/in/krishnapriya1103" className="text-blue-500">linkedin.com/in/krishnapriya1103</a></p>
+        <p className="mt-2">GitHub: <a href="https://github.com/Krishna-9253" className="text-blue-500">github.com/Krishna-9253</a></p>
+      </section>
+
+      <Footer />
     </div>
   );
-}
+};
+
+export default Home;
