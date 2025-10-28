@@ -4,6 +4,13 @@ import Footer from "../components/Footer";
 
 const projects = [
   {
+    title: "Krishnapriya Project Portfolio",
+    description: "A personal portfolio web app built with Next.js, React, and Tailwind CSS to showcase my projects, skills, and contact info. Features responsive design, dark mode, and interactive project cards with GitHub links.",
+    tech: "Next.js, React, and Tailwind CSS",
+    link: "https://github.com/Krishna-9253/tailwind-profile-card",
+    image: "/images/project.png"
+  },
+  {
     title: "Tailwind Profile Card",
     description: "Mini React project: Profile Card built with Tailwind CSS.",
     tech: "React.js, Tailwind CSS",
